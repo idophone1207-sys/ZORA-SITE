@@ -1246,7 +1246,6 @@
       <ul class="nav-links">
         <li><a href="index.html#about">אודות</a></li>
         <li><a href="hair-restoration.html">Zora Hair Restoration</a></li>
-        <li><a href="pure.html">Zora Pure</a></li>
         <li><a href="face-treatment.html">Zora Face Treatment</a></li>
         <li><a href="index.html#process">תהליך</a></li>
         <li><a href="index.html#testimonials">תוצאות</a></li>
@@ -1916,30 +1915,6 @@
 
     function goToCheckout() {
       trackInitiateCheckout();
-      const hasPureDrops = cart.some(item => item.name === 'פיור Pure — טיפות נוזל');
-      const hasFoamSoap = cart.some(item => item.name === 'סבון מוס Pure');
-      const hasLegCream = cart.some(item => item.name === 'קרם רגליים טיפולי');
-      const hasKit = cart.some(item => item.name === 'ערכת GO PURE');
-      if (hasKit || (hasPureDrops && hasFoamSoap && hasLegCream)) {
-        startCheckout('https://pay.grow.link/MTA0Mzcz~7372162f344f16e6761c256d351ee070-MzgyNTc5OQ');
-        return;
-      }
-      if (hasPureDrops && hasFoamSoap) {
-        startCheckout('https://pay.grow.link/MTA0Mzcz~976d64fd282d61bc4371509f6e08a15d-MzgyNTcwMQ');
-        return;
-      }
-      if (hasPureDrops) {
-        startCheckout('https://pay.grow.link/MTA0Mzcz~9ce213970e48336fe4613941e40d6527-MzgyNTQ0OA');
-        return;
-      }
-      if (hasFoamSoap) {
-        startCheckout('https://pay.grow.link/MTA0Mzcz~818c739521671df95edc753a39c5a652-MzgyNTQ5OQ');
-        return;
-      }
-      if (hasLegCream) {
-        startCheckout('https://pay.grow.link/MTA0Mzcz~ff314569284af537c727d1b6d093a2a8-MzgyNTgyNA');
-        return;
-      }
       window.location.href = 'index.html#cta';
     }
 

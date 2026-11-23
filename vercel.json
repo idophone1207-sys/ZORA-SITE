@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/pure", "destination": "/", "permanent": true },
+    { "source": "/pure.html", "destination": "/", "permanent": true },
+    { "source": "/pure-drops.html", "destination": "/", "permanent": true },
+    { "source": "/pure-soap.html", "destination": "/", "permanent": true },
+    { "source": "/pure-foot-cream.html", "destination": "/", "permanent": true }
+  ]
+}
