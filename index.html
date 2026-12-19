@@ -1317,9 +1317,9 @@
     #testimonials .mobile-slider-wrap .testimonials-grid {
       display: flex;
       gap: 1.25rem;
-      overflow-x: auto;
+      overflow-x: hidden; /* moves only via the arrow buttons */
+      touch-action: pan-y;
       scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       max-width: 480px;
       margin-inline: auto;
@@ -2609,6 +2609,47 @@
     .zora-exit-msg { font-size: 0.8rem; margin-top: 0.4rem; }
     .zora-exit-msg.success { color: #2f7a3d; }
     .zora-exit-msg.error { color: #b3392c; }
+
+    /* ─── Landing: hero trust / story / CTAs ───────────── */
+    .hero-btn-light { color: #fff; border-color: rgba(255,255,255,0.7); }
+    .hero-btn-light:hover { background: #fff; color: var(--dark); border-color:#fff; }
+    .hero-trust { list-style:none; display:flex; flex-wrap:wrap; gap:0.5rem 1.6rem; margin-top:1.8rem; padding:0; color:rgba(255,255,255,0.85); font-size:0.9rem; }
+    .hero-trust li { display:flex; align-items:baseline; gap:0.35rem; }
+    .hero-trust strong { color:#E8D48A; font-family:var(--font-serif); font-size:1.15rem; font-weight:700; }
+    #story { padding-block: var(--section-pad); background: var(--cream); }
+    .story-grid { display:grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: clamp(2rem, 5vw, 5rem); align-items:center; max-width:1040px; }
+    .story-video { position:relative; border-radius:14px; overflow:hidden; box-shadow:0 20px 50px rgba(28,26,23,0.25); border:1px solid rgba(191,164,106,0.4); background:var(--dark); }
+    .story-video video { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; }
+    .story-lead { font-size:1.05rem; line-height:1.8; color:var(--mid); margin:1rem 0 1.2rem; }
+    .story-points { list-style:none; padding:0; margin:0 0 1.6rem; display:grid; gap:0.6rem; }
+    .story-points li { position:relative; padding-inline-start:1.6rem; font-weight:500; }
+    .story-points li::before { content:'✦'; position:absolute; inset-inline-start:0; color:var(--gold-1); }
+    .story-progress { display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1.8rem; padding:1rem 1.2rem; background:var(--gold-pale); border:1px solid var(--border); border-radius:10px; }
+    .story-progress span { font-family:var(--font-serif); font-weight:700; color:var(--dark); }
+    .story-dots { display:flex; gap:6px; }
+    .story-dots i { width:14px; height:14px; border-radius:50%; border:1.5px solid var(--gold-1); }
+    .story-dots i.on { background:linear-gradient(135deg,#9A7A3A,#D4B97A); border-color:transparent; }
+    .section-cta { text-align:center; margin-top:2.5rem; }
+    .section-cta-start { text-align:start; }
+    #sticky-cta { display:none; }
+    @media (max-width: 768px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-video { max-width:340px; width:100%; margin-inline:auto; }
+      .story-text { text-align:center; }
+      .story-text .gold-line { margin-inline:auto; }
+      .story-points { justify-items:center; }
+      .story-dots { justify-content:center; }
+      .story-text .btn { width:100%; justify-content:center; }
+      .hero-trust { justify-content:center; gap:0.4rem 1rem; font-size:0.8rem; }
+      .section-cta-start { text-align:center; }
+      #sticky-cta { display:block; position:fixed; inset-inline:0; bottom:0; z-index:9999; padding:0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background:rgba(28,26,23,0.92); backdrop-filter:blur(8px); border-top:1px solid rgba(191,164,106,0.35); transform:translateY(110%); transition:transform .35s ease; }
+      #sticky-cta.show { transform:none; }
+      #sticky-cta .btn { width:100%; justify-content:center; padding:0.9rem 1rem; }
+      body.sticky-cta-on #social-fabs, body.sticky-cta-on #a11y-toggle-btn { bottom: calc(1.25rem + 64px); transition: bottom .35s ease; }
+      body.sticky-cta-on #a11y-panel { bottom: calc(4.5rem + 64px); }
+      .wa-widget-send-button, .wa-chat-bubble, .wa-chat-box { transition: translate .35s ease; }
+      body.sticky-cta-on .wa-widget-send-button, body.sticky-cta-on .wa-chat-bubble, body.sticky-cta-on .wa-chat-box { translate: 0 -64px; }
+    }
   </style>
 </head>
 <body>
@@ -2622,14 +2663,15 @@
         </a>
       </div>
       <ul class="nav-links">
+        <li><a href="#story">סיפור לקוחה</a></li>
+        <li><a href="#testimonials">תוצאות</a></li>
+        <li><a href="#process">תהליך</a></li>
         <li><a href="#about">אודות</a></li>
         <li><a href="hair-restoration.html">Zora Hair Restoration</a></li>
         <li><a href="face-treatment.html">Zora Face Treatment</a></li>
-        <li><a href="#process">תהליך</a></li>
-        <li><a href="#testimonials">תוצאות</a></li>
       </ul>
       <div class="nav-end">
-        <a href="#cta" class="btn btn-gold nav-cta">קביעת ייעוץ</a>
+        <a href="#cta" class="btn btn-gold nav-cta" onclick="event.preventDefault();openConsultModal()">קביעת אבחון</a>
         <button class="hamburger" aria-label="תפריט" onclick="toggleMenu(this)">
           <span></span><span></span><span></span>
         </button>
@@ -2654,116 +2696,55 @@
 
     <div class="container hero-content">
       <div class="hero-text">
-        <span class="hero-tag">Zora Clinic</span>
-        <h1 class="hero-headline">המומחיות בפתרונות<br/><em class="gold-text">אסתטיים טבעיים</em></h1>
-        <p class="hero-sub">משקמים את השיער, מטפחים את העור ומחזירים את הביטחון העצמי.<br/>גישה הוליסטית, מדעית וטבעית, המותאמת בדיוק לצרכים שלך.</p>
+        <span class="hero-tag">שיטת ZORA לשיקום שיער</span>
+        <h1 class="hero-headline">נשירה ודלילות שיער?<br/><em class="gold-text">אפשר להחזיר את הצפיפות</em></h1>
+        <p class="hero-sub">שיטה טבעית לשיקום זקיקי השיער, שפיתחה זהבית מתוך מעל 38 שנות ניסיון.<br/>מתחילים באבחון אישי של הקרקפת ובונים תוכנית טיפול שמתאימה בדיוק לך.</p>
         <div class="hero-actions">
-          <a href="#about" class="btn btn-gold">הסיפור שלנו</a>
+          <button type="button" class="btn btn-gold" onclick="openConsultModal()">לקביעת אבחון אישי</button>
+          <a href="#story" class="btn btn-outline hero-btn-light">▶ סיפור של לקוחה</a>
         </div>
+        <ul class="hero-trust">
+          <li><strong>5,000+</strong> לקוחות</li>
+          <li><strong>38</strong> שנות ניסיון</li>
+          <li><strong>100%</strong> מרכיבים טבעיים</li>
+        </ul>
       </div>
 
       <!-- hero-image removed (logo + subtitle hidden) -->
     </div><!-- /hero-content -->
 
-    <div class="hero-scroll" onclick="document.getElementById('pillars').scrollIntoView({behavior:'smooth'})">
+    <div class="hero-scroll" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
       <div class="scroll-arrow"></div>
     </div>
   </section>
 
 
-  <!-- ══════════════ PILLARS ══════════════ -->
-  <section id="pillars">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">שלושת עמודי התווך שלנו</span>
+  <!-- ══════════════ STORY ══════════════ -->
+  <section id="story">
+    <div class="container story-grid">
+      <div class="story-video video-card" onclick="toggleVideo(this)">
+        <video preload="none" playsinline poster="vid/testimonial-treatment-7.jpg">
+          <source src="vid/testimonial-treatment-7.mp4" type="video/mp4">
+        </video>
+        <div class="video-play-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="story-text fade-up">
+        <span class="section-label">סיפור של לקוחה</span>
         <span class="gold-line"></span>
-        <h2 class="section-title">המסלול שלך אל <em class="gold-text">ZORA</em></h2>
-      </div>
-
-      <div class="pillars-grid">
-
-        <a href="hair-restoration.html" class="pillar-card fade-up">
-          <div class="pillar-img"><img src="brand_assets/hair-restoration-still.jpg" alt="Zora Hair Restoration - שיקום זקיק השיער" loading="lazy"></div>
-          <div class="pillar-overlay">
-            <span class="pillar-num pillar-num-wide">ZORA HAIR RESTORATION</span>
-            <h3 class="pillar-title">משיבים לשיער את החיוניות שאבדה</h3>
-            <p class="pillar-desc">פתרונות טבעיים למניעת נשירה וחיזוק השערה מהשורש. טיפול שמתחיל בהבנה עמוקה של צרכי השיער שלך.</p>
-            <span class="pillar-link">גלו את Zora Hair Restoration ‹</span>
-          </div>
-        </a>
-
-        <a href="face-treatment.html" class="pillar-card fade-up">
-          <div class="pillar-img"><img src="brand_assets/WhatsApp Image 2026-03-08 at 20.30.05.jpeg" alt="טיפולי פנים - Zora Face Treatment" loading="lazy"></div>
-          <div class="pillar-overlay">
-            <span class="pillar-num">02</span>
-            <h3 class="pillar-title">ניקוי, מיצוק והזנה לעור פנים זוהר</h3>
-            <p class="pillar-desc">מסע טיפוח שלם לעור הפנים — ניקוי עמוק, מיצוק וחיטוב והזנה עשירה, לתוצאות שרואים ומרגישים.</p>
-            <span class="pillar-link">גלו את Zora Face Treatment ‹</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════ STATS ══════════════ -->
-  <section id="stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item fade-up">
-          <div class="stat-num gold-text">5,000+</div>
-          <div class="stat-label">לקוחות מרוצים</div>
+        <h2 class="section-title">מדלילות קיצונית<br/><em class="gold-text">ל״ראש דשא״</em></h2>
+        <p class="story-lead">היא ניסתה רופאים, רופאי עור ו-PRP, ואפילו שקלה השתלת שיער. אחרי 7 טיפולים בשיטת ZORA, הקרקפת מתמלאת ושערות חדשות צומחות.</p>
+        <ul class="story-points">
+          <li>שערות חדשות צומחות מכל הכיוונים</li>
+          <li>השביל מצטמצם והקרקפת מתמלאת</li>
+          <li>טיפול נעים, בלי כאב</li>
+        </ul>
+        <div class="story-progress" aria-label="טיפול 7 מתוך 12">
+          <div class="story-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span>טיפול 7 מתוך 12, וזה עוד לא הסוף</span>
         </div>
-        <div class="stat-item fade-up">
-          <div class="stat-num gold-text">15</div>
-          <div class="stat-label">סוגי טיפול</div>
-        </div>
-        <div class="stat-item fade-up">
-          <div class="stat-num gold-text">100%</div>
-          <div class="stat-label">מרכיבים טבעיים</div>
-        </div>
-        <div class="stat-item fade-up">
-          <div class="stat-num gold-text">98%</div>
-          <div class="stat-label">שביעות רצון</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════ ABOUT ══════════════ -->
-  <section id="about">
-    <div class="container">
-      <div class="about-grid">
-
-        <div class="about-image-wrap">
-          <div class="about-img-main">
-            <img src="brand_assets/face.jpeg" alt="זהבית – מייסדת ZORA" />
-          </div>
-          <div class="about-img-accent"></div>
-        </div>
-
-        <div class="about-text">
-          <span class="section-label">הסיפור שלנו</span>
-          <span class="gold-line"></span>
-          <h2 class="section-title">
-            <em class="gold-text">ZORA by Zehavit Professional</em>
-          </h2>
-          <p class="about-body">
-            <strong>זהבית – בעלים ומייסדת</strong>
-          </p>
-          <ul class="about-body about-list">
-            <li>מייסדת ZORA by Zehavit Professional</li>
-            <li>מעל 38 שנות ניסיון, מחקר ופיתוח בתחום הטיפוח והטיפול המקצועי</li>
-            <li>מתמחה בטיפוח ובריאות הפנים, כף הרגל והשיער</li>
-            <li>יוצרת שיטת ZORA – שיטה פורצת דרך לשיקום, חיזוק והחייאת שורשי וזקיקי השיער</li>
-            <li>משלבת ידע מקצועי עמוק עם טכנולוגיה מתקדמת ורכיבים פעילים איכותיים</li>
-            <li>מובילה גישה טיפולית מדויקת המבוססת על התאמה אישית ותוצאות מוכחות</li>
-          </ul>
-
-        </div>
-
+        <button type="button" class="btn btn-gold" onclick="openConsultModal()">רוצה תוצאה כזאת? לאבחון אישי</button>
       </div>
     </div>
   </section>
@@ -2840,124 +2821,11 @@
   </section>
 
 
-  <!-- ══════════════ TREATMENTS ══════════════ -->
-  <section id="treatments">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">קולקציית ZORA</span>
-        <span class="gold-line"></span>
-        <h2 class="section-title">המוצרים שלנו</h2>
-      </div>
-
-      <div class="mobile-slider-wrap">
-        <button class="slider-btn slider-prev" onclick="sliderPrev('treatments-grid')" aria-label="הקודם">‹</button>
-        <button class="slider-btn slider-next" onclick="sliderNext('treatments-grid')" aria-label="הבא">›</button>
-      <div class="treatments-grid" id="treatments-grid" style="grid-template-columns: repeat(3, 1fr);">
-
-
-
-        <!-- מוצרים לרכישה -->
-        <div class="treatment-card fade-up" data-cat="shop"
-          data-name="ערכת ZORA BOOST"
-          data-price="999 ₪"
-          data-icon="🎁"
-          data-tag="ערכה"
-          data-desc="ערכה טיפולית ביתית לחיזוק שורשי השיער!&lt;br&gt;&lt;br&gt;&lt;strong&gt;מה כוללת הערכה?&lt;/strong&gt;&lt;br&gt;&lt;strong&gt;שמפו טיפולי לאיזון הקרקפת&lt;/strong&gt; — לניקוי הקרקפת ולהשלמת שגרת הטיפוח לשיער.&lt;br&gt;&lt;br&gt;&lt;strong&gt;סרום פפטידים לקרקפת&lt;/strong&gt; — פורמולה ייעודית לטיפוח הקרקפת, לעידוד מראה שיער בריא ולחיזוק שורשי השיער.&lt;br&gt;&lt;br&gt;&lt;strong&gt;מברשת עיסוי לקרקפת בטכנולוגיית אור אדום&lt;/strong&gt; — לעיסוי הקרקפת ולתמיכה בשגרת הטיפוח. בהתאם למפרט המכשיר, היא עשויה לסייע גם בשיפור פיזור התכשירים ובעידוד זרימת הדם המקומית."
-          data-img="רכישה/ערכת זורה בוסט.jpg">
-          <div class="card-image" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">
-            <img src="רכישה/ערכת זורה בוסט.jpg" alt="ערכת ZORA BOOST — שמפו טיפולי, סרום פפטידים ומברשת עיסוי באור אדום" loading="lazy" />
-            <span class="card-tag">ערכה</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">ערכת ZORA BOOST</h3>
-            <p class="card-desc">ערכה טיפולית ביתית לחיזוק שורשי השיער: שמפו טיפולי, סרום פפטידים ומברשת עיסוי באור אדום.</p>
-            <div class="card-footer">
-              <span class="card-price gold-text">999 ₪</span>
-              <button class="card-add-btn" onclick="addShopToCart(this)">הוסף +</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="treatment-card fade-up" data-cat="shop"
-          data-name="בושם לשיער ZORA"
-          data-price="100 ₪"
-          data-icon="✨"
-          data-tag="מבצע נובמבר"
-          data-desc="בושם לשיער המשמש גם כספריי הגנה מפני השמש, מבוסס פורמולה משמנים מזינים וקרטין, מעניק לשיער רכות וברק ולא גורם לשמנוניות. לתחושת רעננות לאורך היום. אינו מכיל אלכוהול ומתאים לשימוש יום יומי."
-          data-img="רכישה/בושם.png">
-          <div class="card-image" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">
-            <img src="רכישה/בושם.png" alt="בושם לשיער ZORA" loading="lazy" />
-            <span class="card-tag">מבצע נובמבר</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">בושם לשיער ZORA</h3>
-            <p class="card-desc">בושם לשיער עם ספריי הגנה מפני השמש, משמנים מזינים וקרטין. רכות, ברק ורעננות לאורך היום.</p>
-            <div class="card-footer">
-              <span class="card-price gold-text">100 ₪ <del class="price-orig">119 ₪</del></span>
-              <button class="card-add-btn" onclick="addShopToCart(this)">הוסף +</button>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /treatments-grid -->
-      </div><!-- /mobile-slider-wrap -->
-    </div>
-  </section>
-
-
-  <!-- ══════════════ PROCESS ══════════════ -->
-  <section id="process">
-    <div class="container">
-      <div class="process-grid">
-
-        <div>
-          <span class="section-label">איך זה עובד</span>
-          <span class="gold-line"></span>
-          <h2 class="section-title">
-            תהליך הטיפול<br/>
-            <em class="gold-text">המושלם</em>
-          </h2>
-          <p class="section-subtitle" style="margin-top: 1rem; margin-bottom: 2.5rem;">
-            כל טיפול ב-ZORA עובר תהליך מדויק ומקצועי המותאם לצרכים הייחודיים של שיערך
-          </p>
-
-          <div class="process-steps">
-            <div class="step fade-up">
-              <div class="step-num">01</div>
-              <div class="step-content">
-                <h3>יעוץ ואבחנה מקצועי</h3>
-                <p>אבחון מדוייק של מצב השיער והקרקפת. באמצעות צילום במכשיר יעודי המאפשר לבחון את מצב זקיקי השיער ולהתאים טיפול ממוקד ואפקטיבי.</p>
-              </div>
-            </div>
-            <div class="step fade-up">
-              <div class="step-num">02</div>
-              <div class="step-content">
-                <h3>שלב הטיפול</h3>
-                <p>מתבצע באמצעות טכנולוגיה מתקדמת לפתיחת הקרקפת, הגברת זרימת דם והחדרה ממוקדת של פורמולה פעילה שנותנת הזנה לזקיקי השיער.</p>
-              </div>
-            </div>
-            <div class="step fade-up">
-              <div class="step-num">03</div>
-              <div class="step-content">
-                <h3>בוסטר להחיאת שורשי השיער</h3>
-                <p>הטיפול מעניק זרימה מוגברת בקרקפת ומסייע להחייאה והתעוררות מחודשת של זקיקי שיער רדומים. עידוד צמיחה מחודשת טבעית.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-
-
-
   <!-- ══════════════ TESTIMONIALS ══════════════ -->
   <section id="testimonials">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">מה אומרים לקוחותינו</span>
+        <span class="section-label">לפני ואחרי</span>
         <span class="gold-line"></span>
         <h2 class="section-title">התוצאות מדברות<br/>בעד <em class="gold-text">עצמן</em></h2>
       </div>
@@ -3005,6 +2873,214 @@
 
       </div><!-- /testimonials-grid -->
       </div><!-- /mobile-slider-wrap -->
+      <div class="section-cta"><button type="button" class="btn btn-gold" onclick="openConsultModal()">לקביעת אבחון אישי</button></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ PROCESS ══════════════ -->
+  <section id="process">
+    <div class="container">
+      <div class="process-grid">
+
+        <div>
+          <span class="section-label">איך זה עובד</span>
+          <span class="gold-line"></span>
+          <h2 class="section-title">
+            תהליך הטיפול<br/>
+            <em class="gold-text">המושלם</em>
+          </h2>
+          <p class="section-subtitle" style="margin-top: 1rem; margin-bottom: 2.5rem;">
+            כל טיפול ב-ZORA עובר תהליך מדויק ומקצועי המותאם לצרכים הייחודיים של שיערך
+          </p>
+
+          <div class="process-steps">
+            <div class="step fade-up">
+              <div class="step-num">01</div>
+              <div class="step-content">
+                <h3>יעוץ ואבחנה מקצועי</h3>
+                <p>אבחון מדוייק של מצב השיער והקרקפת. באמצעות צילום במכשיר יעודי המאפשר לבחון את מצב זקיקי השיער ולהתאים טיפול ממוקד ואפקטיבי.</p>
+              </div>
+            </div>
+            <div class="step fade-up">
+              <div class="step-num">02</div>
+              <div class="step-content">
+                <h3>שלב הטיפול</h3>
+                <p>מתבצע באמצעות טכנולוגיה מתקדמת לפתיחת הקרקפת, הגברת זרימת דם והחדרה ממוקדת של פורמולה פעילה שנותנת הזנה לזקיקי השיער.</p>
+              </div>
+            </div>
+            <div class="step fade-up">
+              <div class="step-num">03</div>
+              <div class="step-content">
+                <h3>בוסטר להחיאת שורשי השיער</h3>
+                <p>הטיפול מעניק זרימה מוגברת בקרקפת ומסייע להחייאה והתעוררות מחודשת של זקיקי שיער רדומים. עידוד צמיחה מחודשת טבעית.</p>
+              </div>
+            </div>
+          </div>
+          <div class="section-cta section-cta-start"><button type="button" class="btn btn-gold" onclick="openConsultModal()">מתחילים באבחון אישי</button></div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ ABOUT ══════════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-image-wrap">
+          <div class="about-img-main">
+            <img src="brand_assets/face.jpeg" alt="זהבית – מייסדת ZORA" />
+          </div>
+          <div class="about-img-accent"></div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-label">הסיפור שלנו</span>
+          <span class="gold-line"></span>
+          <h2 class="section-title">
+            <em class="gold-text">ZORA by Zehavit Professional</em>
+          </h2>
+          <p class="about-body">
+            <strong>זהבית – בעלים ומייסדת</strong>
+          </p>
+          <ul class="about-body about-list">
+            <li>מייסדת ZORA by Zehavit Professional</li>
+            <li>מעל 38 שנות ניסיון, מחקר ופיתוח בתחום הטיפוח והטיפול המקצועי</li>
+            <li>מתמחה בטיפוח ובריאות הפנים, כף הרגל והשיער</li>
+            <li>יוצרת שיטת ZORA – שיטה פורצת דרך לשיקום, חיזוק והחייאת שורשי וזקיקי השיער</li>
+            <li>משלבת ידע מקצועי עמוק עם טכנולוגיה מתקדמת ורכיבים פעילים איכותיים</li>
+            <li>מובילה גישה טיפולית מדויקת המבוססת על התאמה אישית ותוצאות מוכחות</li>
+          </ul>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ STATS ══════════════ -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <div class="stat-num gold-text">5,000+</div>
+          <div class="stat-label">לקוחות מרוצים</div>
+        </div>
+        <div class="stat-item fade-up">
+          <div class="stat-num gold-text">15</div>
+          <div class="stat-label">סוגי טיפול</div>
+        </div>
+        <div class="stat-item fade-up">
+          <div class="stat-num gold-text">100%</div>
+          <div class="stat-label">מרכיבים טבעיים</div>
+        </div>
+        <div class="stat-item fade-up">
+          <div class="stat-num gold-text">98%</div>
+          <div class="stat-label">שביעות רצון</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ PILLARS ══════════════ -->
+  <section id="pillars">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">הטיפולים שלנו</span>
+        <span class="gold-line"></span>
+        <h2 class="section-title">בחרו את <em class="gold-text">המסלול שלכם</em></h2>
+      </div>
+
+      <div class="pillars-grid">
+
+        <a href="hair-restoration.html" class="pillar-card fade-up">
+          <div class="pillar-img"><img src="brand_assets/hair-restoration-still.jpg" alt="Zora Hair Restoration - שיקום זקיק השיער" loading="lazy"></div>
+          <div class="pillar-overlay">
+            <span class="pillar-num pillar-num-wide">ZORA HAIR RESTORATION</span>
+            <h3 class="pillar-title">משיבים לשיער את החיוניות שאבדה</h3>
+            <p class="pillar-desc">פתרונות טבעיים למניעת נשירה וחיזוק השערה מהשורש. טיפול שמתחיל בהבנה עמוקה של צרכי השיער שלך.</p>
+            <span class="pillar-link">גלו את Zora Hair Restoration ‹</span>
+          </div>
+        </a>
+
+        <a href="face-treatment.html" class="pillar-card fade-up">
+          <div class="pillar-img"><img src="brand_assets/WhatsApp Image 2026-03-08 at 20.30.05.jpeg" alt="טיפולי פנים - Zora Face Treatment" loading="lazy"></div>
+          <div class="pillar-overlay">
+            <span class="pillar-num">02</span>
+            <h3 class="pillar-title">ניקוי, מיצוק והזנה לעור פנים זוהר</h3>
+            <p class="pillar-desc">מסע טיפוח שלם לעור הפנים — ניקוי עמוק, מיצוק וחיטוב והזנה עשירה, לתוצאות שרואים ומרגישים.</p>
+            <span class="pillar-link">גלו את Zora Face Treatment ‹</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ TREATMENTS ══════════════ -->
+  <section id="treatments">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">קולקציית ZORA</span>
+        <span class="gold-line"></span>
+        <h2 class="section-title">המוצרים שלנו</h2>
+      </div>
+
+      <div class="mobile-slider-wrap">
+        <button class="slider-btn slider-prev" onclick="sliderPrev('treatments-grid')" aria-label="הקודם">‹</button>
+        <button class="slider-btn slider-next" onclick="sliderNext('treatments-grid')" aria-label="הבא">›</button>
+      <div class="treatments-grid" id="treatments-grid" style="grid-template-columns: repeat(3, 1fr);">
+
+
+
+        <!-- מוצרים לרכישה -->
+        <div class="treatment-card fade-up" data-cat="shop"
+          data-name="ערכת ZORA BOOST"
+          data-icon="🎁"
+          data-tag="ערכה"
+          data-desc="ערכה טיפולית ביתית לחיזוק שורשי השיער!&lt;br&gt;&lt;br&gt;&lt;strong&gt;מה כוללת הערכה?&lt;/strong&gt;&lt;br&gt;&lt;strong&gt;שמפו טיפולי לאיזון הקרקפת&lt;/strong&gt; — לניקוי הקרקפת ולהשלמת שגרת הטיפוח לשיער.&lt;br&gt;&lt;br&gt;&lt;strong&gt;סרום פפטידים לקרקפת&lt;/strong&gt; — פורמולה ייעודית לטיפוח הקרקפת, לעידוד מראה שיער בריא ולחיזוק שורשי השיער.&lt;br&gt;&lt;br&gt;&lt;strong&gt;מברשת עיסוי לקרקפת בטכנולוגיית אור אדום&lt;/strong&gt; — לעיסוי הקרקפת ולתמיכה בשגרת הטיפוח. בהתאם למפרט המכשיר, היא עשויה לסייע גם בשיפור פיזור התכשירים ובעידוד זרימת הדם המקומית."
+          data-img="רכישה/ערכת זורה בוסט.jpg">
+          <div class="card-image" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">
+            <img src="רכישה/ערכת זורה בוסט.jpg" alt="ערכת ZORA BOOST — שמפו טיפולי, סרום פפטידים ומברשת עיסוי באור אדום" loading="lazy" />
+            <span class="card-tag">ערכה</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">ערכת ZORA BOOST</h3>
+            <p class="card-desc">ערכה טיפולית ביתית לחיזוק שורשי השיער: שמפו טיפולי, סרום פפטידים ומברשת עיסוי באור אדום.</p>
+            <div class="card-footer">
+              <button class="card-add-btn" onclick="addShopToCart(this)">הוסף +</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="treatment-card fade-up" data-cat="shop"
+          data-name="בושם לשיער ZORA"
+          data-icon="✨"
+          data-tag="מבצע נובמבר"
+          data-desc="בושם לשיער המשמש גם כספריי הגנה מפני השמש, מבוסס פורמולה משמנים מזינים וקרטין, מעניק לשיער רכות וברק ולא גורם לשמנוניות. לתחושת רעננות לאורך היום. אינו מכיל אלכוהול ומתאים לשימוש יום יומי."
+          data-img="רכישה/בושם.png">
+          <div class="card-image" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">
+            <img src="רכישה/בושם.png" alt="בושם לשיער ZORA" loading="lazy" />
+            <span class="card-tag">מבצע נובמבר</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title" onclick="openShopCardModal(this.closest('.treatment-card'))" style="cursor:pointer;">בושם לשיער ZORA</h3>
+            <p class="card-desc">בושם לשיער עם ספריי הגנה מפני השמש, משמנים מזינים וקרטין. רכות, ברק ורעננות לאורך היום.</p>
+            <div class="card-footer">
+              <button class="card-add-btn" onclick="addShopToCart(this)">הוסף +</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /treatments-grid -->
+      </div><!-- /mobile-slider-wrap -->
     </div>
   </section>
 
@@ -3013,7 +3089,7 @@
   <section id="videos">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">סרטונים בנושא</span>
+        <span class="section-label">עוד מהקליניקה</span>
         <span class="gold-line"></span>
         <h2 class="section-title">סרטונים בנושא</h2>
       </div>
@@ -3050,6 +3126,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- ══════════════ CTA ══════════════ -->
   <section id="cta">
@@ -3299,7 +3376,6 @@
     // Auto-rotate every 2s on mobile
     setInterval(() => {
       if (window.innerWidth <= 768) sliderNext('treatments-grid');
-      if (testimonialsInView) sliderNext('testimonials-grid');
     }, 4500);
 
     // ── Video toggle ──
@@ -3360,7 +3436,6 @@
       const card = btn.closest('.treatment-card');
       const item = {
         name: card.dataset.name,
-        price: card.dataset.price,
         icon: card.dataset.icon,
         tag: card.dataset.tag,
         desc: card.dataset.desc,
@@ -3393,7 +3468,6 @@
         <div class="cart-item">
           <div class="cart-item-info">
             <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-price">${item.price}</div>
           </div>
           <button class="cart-item-remove" onclick="removeFromCart(${item.id})" aria-label="הסר">✕</button>
         </div>
@@ -3455,7 +3529,6 @@
       document.getElementById('modal-tag').textContent = item.tag;
       document.getElementById('modal-name').textContent = item.name;
       document.getElementById('modal-desc').innerHTML = item.desc;
-      document.getElementById('modal-price').textContent = item.price;
       document.getElementById('product-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -3463,7 +3536,6 @@
     function openShopCardModal(card) {
       const item = {
         name: card.dataset.name,
-        price: card.dataset.price,
         icon: card.dataset.icon,
         tag: card.dataset.tag,
         desc: card.dataset.desc,
@@ -3476,7 +3548,6 @@
       const card = btn.closest('.shop-card') || btn.closest('.treatment-card');
       const item = {
         name: card.dataset.name,
-        price: card.dataset.price,
         icon: card.dataset.icon || '🛍',
         tag: card.dataset.tag,
         desc: card.dataset.desc,
@@ -3743,6 +3814,22 @@
   </style>
 
   <!-- Social FABs -->
+  <!-- Sticky mobile CTA -->
+  <div id="sticky-cta" aria-hidden="true">
+    <button type="button" class="btn btn-gold" onclick="openConsultModal()">לקביעת אבחון אישי</button>
+  </div>
+  <script>
+    (function(){
+      var bar=document.getElementById('sticky-cta'),hero=document.getElementById('hero'),cta=document.getElementById('cta');
+      function upd(){
+        var y=window.scrollY,show=y>hero.offsetHeight*0.8 && (cta.getBoundingClientRect().top>window.innerHeight*0.6);
+        bar.classList.toggle('show',show);document.body.classList.toggle('sticky-cta-on',show);
+        bar.setAttribute('aria-hidden',show?'false':'true');
+      }
+      window.addEventListener('scroll',upd,{passive:true});upd();
+    })();
+  </script>
+
   <div id="social-fabs">
     <a href="https://www.instagram.com/zora__clinic/reel/DaAyFJYtpUD/" target="_blank" rel="noopener" aria-label="Instagram" class="social-fab">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -3888,7 +3975,6 @@
       <span class="modal-tag" id="modal-tag">bestseller</span>
       <h2 class="modal-name" id="modal-name">שם המוצר</h2>
       <p class="modal-desc" id="modal-desc">תיאור המוצר</p>
-      <p class="modal-price gold-text" id="modal-price">מ-000 ₪</p>
       <div class="modal-actions">
         <button class="modal-buy-btn" onclick="addCurrentModalItemToCart()">לרכישה</button>
         <button class="modal-contact-btn" onclick="closeProductModal()">חזרה</button>

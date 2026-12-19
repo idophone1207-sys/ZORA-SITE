@@ -678,9 +678,9 @@
     .mobile-slider-wrap .testimonials-grid {
       display: flex;
       gap: 1.25rem;
-      overflow-x: auto;
+      overflow-x: hidden; /* moves only via the arrow buttons */
+      touch-action: pan-y;
       scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       max-width: 480px;
       margin-inline: auto;
@@ -1497,9 +1497,6 @@
       pageIo.observe(grid);
     }
     initSliders();
-    setInterval(() => {
-      if (testimonialsInView) sliderNext('testimonials-grid');
-    }, 4500);
 
     // ── Results video toggle ──
     function toggleResultVideo(box) {
