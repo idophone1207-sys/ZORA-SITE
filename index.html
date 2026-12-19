@@ -2610,6 +2610,10 @@
     .zora-exit-msg.success { color: #2f7a3d; }
     .zora-exit-msg.error { color: #b3392c; }
 
+
+    .expertise-list { list-style:none; padding:0; margin:0 auto; max-width:520px; text-align:center; }
+    .expertise-list li { font-family:var(--font-serif); font-size:clamp(1.2rem,2.4vw,1.45rem); font-weight:700; color:var(--gold-1); padding:1.05rem 0; border-bottom:1px solid rgba(191,164,106,0.3); }
+    .expertise-list li:last-child { border-bottom:none; }
     /* ─── Landing: hero trust / story / CTAs ───────────── */
     .hero-btn-light { color: #fff; border-color: rgba(255,255,255,0.7); }
     .hero-btn-light:hover { background: #fff; color: var(--dark); border-color:#fff; }
@@ -2772,51 +2776,14 @@
         </p>
       </div>
 
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.5rem;">
-
-        <div style="background:var(--white); border:1px solid var(--border); border-radius:4px; padding:2rem; text-align:center;">
-          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--gold-1); margin-bottom:0.75rem;">נשירת שיער</h3>
-          <p style="font-size:0.9rem; color:var(--mid); line-height:1.7;">
-            מניעת נשירה וטיפול ממוקד בנשירה עונתית, גנטית ומסטרס. אנו פועלים להחייאת זקיקי שיער רדומים וצמצום נשירה יומיומית.
-          </p>
-        </div>
-
-        <div style="background:var(--white); border:1px solid var(--border); border-radius:4px; padding:2rem; text-align:center;">
-          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--gold-1); margin-bottom:0.75rem;">דלילות ועיבוי שיער</h3>
-          <p style="font-size:0.9rem; color:var(--mid); line-height:1.7;">
-            פתרון לשיער דליל וחלש. עיבוי שיער טבעי וחיזוק סיבי השיערה מהשורש — לנפח, צפיפות וברק.
-          </p>
-        </div>
-
-        <div style="background:var(--white); border:1px solid var(--border); border-radius:4px; padding:2rem; text-align:center;">
-          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--gold-1); margin-bottom:0.75rem;">נשירה אחרי לידה</h3>
-          <p style="font-size:0.9rem; color:var(--mid); line-height:1.7;">
-            נשירת שיער אחרי לידה היא תופעה נפוצה. שיטת ZORA מסייעת לשיקום מהיר של הקרקפת וחזרת הצפיפות.
-          </p>
-        </div>
-
-        <div style="background:var(--white); border:1px solid var(--border); border-radius:4px; padding:2rem; text-align:center;">
-          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--gold-1); margin-bottom:0.75rem;">גיל המעבר ושינויים הורמונליים</h3>
-          <p style="font-size:0.9rem; color:var(--mid); line-height:1.7;">
-            נשירת שיער בגיל המעבר ושינויים הורמונליים — טיפול מותאם אישית לשיקום שורשי השיער וחיזוק הזקיקים.
-          </p>
-        </div>
-
-        <div style="background:var(--white); border:1px solid var(--border); border-radius:4px; padding:2rem; text-align:center;">
-          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--gold-1); margin-bottom:0.75rem;">נשירה מסטרס ועייפות</h3>
-          <p style="font-size:0.9rem; color:var(--mid); line-height:1.7;">
-            סטרס, עייפות וחסרים תזונתיים גורמים לנשירת שיער מוגברת. הטיפול מחזיר איזון לקרקפת ומעודד צמיחה מחודשת.
-          </p>
-        </div>
-
-        <div style="background:var(--white); border:1px solid var(--border); border-radius:4px; padding:2rem; text-align:center;">
-          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--gold-1); margin-bottom:0.75rem;">שיקום שורשי וזקיקי שיער</h3>
-          <p style="font-size:0.9rem; color:var(--mid); line-height:1.7;">
-            שיטת ZORA הייחודית לשיקום עמוק של שורשי וזקיקי השיער — הגברת זרימת דם לקרקפת וצמיחה בריאה וחזקה.
-          </p>
-        </div>
-
-      </div>
+      <ul class="expertise-list">
+        <li>נשירת שיער</li>
+        <li>דלילות ועיבוי שיער</li>
+        <li>נשירה אחרי לידה</li>
+        <li>גיל המעבר ושינויים הורמונליים</li>
+        <li>נשירה מסטרס ועייפות</li>
+        <li>שיקום שורשי וזקיקי שיער</li>
+      </ul>
     </div>
   </section>
 
